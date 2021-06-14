@@ -1,3 +1,5 @@
+# Distribution
+
 **AgathaSemanticVisualizer** is distributed as a python web-server, which requires to be run on an accessible computer.
 In other words, it needs to be installed on a host computer where the following conditions are satisfied:
 1. Python is available/installable
