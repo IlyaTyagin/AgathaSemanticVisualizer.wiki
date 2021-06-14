@@ -1,5 +1,3 @@
-# Launching the web server(s)
-
 At this point, you are expected to have a checkpoint available. 
 
 You need to go to `<PATH_TO_AgathaSemanticVisualizer>/Checkpoints` directory and insert the name of the checkpoint inside the file `checkpoint_name.txt`. This file should contain only one line with the name of the desired checkpoint. If your `Checkpoints` folder contains multiple checkpoints, the visualizer will read only the one mentioned in `checkpoint_name.txt`.
