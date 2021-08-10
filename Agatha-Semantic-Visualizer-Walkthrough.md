@@ -43,7 +43,7 @@ However, we would not compare pairs which target terms belong to different seman
 If a user would like to run a custom query/group of queries, it is also possible to do so. For that we made the AGATHA Term Database, which contains all the terms available for querying. The database is searchable (it includes all synonyms per concept used in UMLS Metathesaurus) and provides a UMLS code per each concept:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/03_termDB.PNG" height="300">
+<img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/03_termDB.PNG" height="200">
 </p>
 
 These UMLS codes are then used to be submitted to “Submit your AGATHA query” form.
@@ -82,5 +82,32 @@ Now the hypothesis exploration can be started!
 
 A user might also need to understand what each interface element does, for that please visit Interface walkthrough page.
 
+## What exactly Semantic Visualizer shows
+
+Semantic Visualizer's input data is a set of sentences (corpus), which are within a "cloud" around a shortest path in a large AGATHA semantic graph. These sentences are a very small fraction of the entire database AGATHA is built on, but they are meant to be as close to both source and target concepts as possible.
+
+When we obtain the corpus for analysis, we apply a _topic modeling_ approach (LDA or Latent Dirichlet Allocation is used) to summarize the data we have and extract implicit _topics_, which cluster the sentences in a fuzzy manner based on frequently used terms. We usually have several thousand sentences in our corpus, and topic modeling approach helps to understand what these sentences are about, cluster them and provide an explanation of the obtained clustering.
+
+All instances in AGATHA database live in a large semantic graph, so they are interconnected. For example, if we take a look at any term (say, `COVID-19`), it will have connections to all sentences which mention it. Additionally, thanks to deep learning technique called _Graph Embedding_ we also have a vectorized representation for all of these instances. It is built such that terms sharing more in common are located closer to each other in terms of their coordinate distance. We can illustrate that on the group of `COVID-19` and terms related to it:
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/07_covid_cluster_embeddings.PNG" height="500">
+</p>
+
+If we zoom out, we can see that not only COVID-19-related terms are grouped together, but, for example, `Interferons`:
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/08_covid_cluster_embeddings_small_scale.png" height="500">
+</p>
+
+This piece of information can be examined in the Embeddings pane.
+
+Based on term embeddings and latent topics uncovered by topic modeling, we then calculate the coordinates of topics in latent hypothesis space, and, using a technique called KNN (K Nearest Neighbors) we construct a topical graph, which takes the central Visualizer pane.
+
+To construct a _hypothesis_, we calculate a shortest path between source and target terms in our topical graph _through latent topics discovered in the previous steps_. This shortest path can be found on the left pane. Due to the fact that we use a combined approach (graph embeddings for coordinate extraction and topic modeling for clustering), the topics in each shortest path provide a smooth transition between source and target terms in latent space. Shortest path can be seen as a chain, where first node is a source term and the last node is a target term. Topics in this chain are ordered such that earlier topics have more in common with a source term and later topics have more in common with a target term. 
+
+## Main goal of the exploration process
+
+The main goal of the exploration process is to find a combination of parameters such that the visualizer generates good topics (which make sense) and find a shortest path in the topical graph, which would explain how source and target terms could be connected through intermediate components. This is a very creative process and it requires a lot of experimentation from a user. Topic Models are also quite hard to evaluate, and there is no general instruction of how to make them work better. LDA has some tunable parameters, which are explained in [interface walkthrough page](https://github.com/IlyaTyagin/AgathaSemanticVisualizer/wiki/Interface-walkthrough). Once the parameters are tuned, a user should click on "Reconstruct Hypothesis Space" button to apply the changes.
 
 
