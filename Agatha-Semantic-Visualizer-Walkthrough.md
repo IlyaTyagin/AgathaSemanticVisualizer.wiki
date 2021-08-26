@@ -4,7 +4,7 @@ The overall pipeline can be broken down into several steps, which we cover in th
 
 # Examining the database
 
-The whole hypothesis generation process starts with defining of what area of interest should be covered. Since it is a COVID-19-related task, we assume a user would be interested in how COVID-19 goes with different types of concepts, such as:
+The whole hypothesis generation process starts with defining of what area of interest should be covered. Since currently we work on a COVID-19-related task, we assume that domain experts would be interested in how COVID-19 goes with different types of concepts, such as:
 - ‘Sign or Symptom'
 - 'Disease or Syndrome'
 - 'Amino Acid, Peptide, or Protein'
@@ -13,24 +13,24 @@ The whole hypothesis generation process starts with defining of what area of int
 
 These concept types came from [UMLS semantic types list](https://metamap.nlm.nih.gov/SemanticTypesAndGroups.shtml). They are crucial for performing structural predictions and for ranking purposes, this is what AGATHA system was originally designed for.
 
-The 5 abovementioned semantic types are just a subsample of a much larger collection, which can be found in [UMLS Metathesaurus](https://www.nlm.nih.gov/research/umls/knowledge_sources/metathesaurus/index.html) but we believe that these types might be a good start for initial demonstration of what AGATHA system is capable of and how COVID-19 interacts with different types of biomedical concepts.
+The 5 abovementioned semantic types are just a subsample of a much larger collection, which can be found in [UMLS Metathesaurus](https://www.nlm.nih.gov/research/umls/knowledge_sources/metathesaurus/index.html), but we believe that these types might be a good start for initial demonstration of what AGATHA system is capable of and how COVID-19 interacts with different types of biomedical concepts.
 
-We suggest a user starts their investigation from examining [the provided spreadsheet of pre-computed AGATHA scores](https://docs.google.com/spreadsheets/d/1EvWjB7J-Ou8-9w7NRYlZCmt8tp0lPn6nobL9bQ5iTSA/edit#gid=0). We kindly remind that the scores are within the unit interval range [0,1], but different scores should not be compared directly. More info about the scores can be found there.
+We suggest domain experts start their investigation from examining [the provided spreadsheet of pre-computed AGATHA scores](https://docs.google.com/spreadsheets/d/1EvWjB7J-Ou8-9w7NRYlZCmt8tp0lPn6nobL9bQ5iTSA/edit#gid=0). We kindly remind that the scores are within the unit interval range [0,1], but different scores should not be compared directly. More info about the scores can be found there.
 
 We ran AGATHA system and let it generate pairwise scores for pairs like  
 COVID-19 -> TARGET TERM 1  
 COVID-19 -> TARGET TERM 2  
 …  
 
-All the target terms from the spreadsheet belong to each of 5 categories listed above. The spreadsheet contains more than 137.000 different target terms and precomputed scores for them. Each AGATHA query involves some randomness, and scores might fluctuate slightly. Thus, we provide an average score between 3 runs and a standard deviation to improve reproducibility.
+All the target terms from the spreadsheet belong to each of 5 categories listed above. The spreadsheet contains more than 137.000 different target terms and pre-computed scores for them. Each AGATHA query involves some randomness, and scores might fluctuate slightly. Thus, we provide an average score between 3 runs and a standard deviation to improve reproducibility.
 
-The **‘target_semantic_type’** column in the spreadsheet contains the filter, which can be used to pick only a specific category of pairs a user is interested in:
+The **‘target_semantic_type’** column in the spreadsheet contains the filter, which can be used to pick only a specific category of pairs a domain expert may be interested in:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/01_semTypes.PNG" height="400">
 </p>
 
-For ranking purposes, we always restrict our analysis to only one target semantic type and compare scores between pairs, which target term belongs to the semantic type of our choice. For example: we can compare scores between the pairs:
+For ranking purposes, we always restrict our analysis to only one target semantic type and compare scores between pairs, which target terms belong to the semantic type of our choice. For example: we can compare scores between the pairs:
 
 `COVID-19 -> CD69 protein` and `COVID-19 -> isohalobacillin`  
 
@@ -50,7 +50,7 @@ These UMLS codes are then used to be submitted to “Submit your AGATHA query”
 
 # Requesting the visualization 
 
-After the table is investigated/a user came up with their own pairs, it is time to pick one or several pairs for further visual analysis. For that we made a simple form where a user submits their queries: source term, target term and email for notification purposes (not required):
+After the table with scores is investigated/a domain expert came up with their own pairs, it is time to pick one or several pairs for further visual analysis. For that we made a simple form where a domain expert can submit their queries: source term, target term and email for notification purposes (not required):
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/04_submit_agatha_query.PNG" height="500">
@@ -62,33 +62,33 @@ The visualization generation is a computationally expensive process, which takes
 <img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/02_pick_a_vckpt.PNG" height="200">
 </p>
 
-We also included a couple of pre-generated visualizations for debugging purposes in case if a user just wants to get a feel of the system.
+We also included a couple of pre-generated visualizations for demonstrative purposes in case if domain experts just want to get a feel of the system.
 
 # Exploration 
 
-When the requested visualization is in the list, the next step is to go to AgathaHypothesisSpace web application and load it using “Pick a checkpoint” menu and then click “Load Session” button. It might take a couple of seconds, but then a fully functional Hypothesis Space window should appear:
+When the requested visualization is in the list, the next step is to go to [AgathaHypothesisSpace](http://aacs.opalstacked.com/AgathaHypothesisSpace) web application and load it using “Pick a checkpoint” menu and then click “Load Session” button. It might take a couple of seconds, but then a fully functional Hypothesis Space window should appear:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/05_AHS_window.PNG" height="500">
 </p>
 
-From there a user can also go to Corpus Explorer window by clicking “Open Corpus Explorer” button:
+From there a domain expert can also go to Corpus Explorer window by clicking “Open Corpus Explorer” button:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/06_corpus_explorer_window.PNG" height="500">
 </p>
 
-Now the hypothesis exploration can be started!
+Now the hypothesis exploration itself can be started!
 
-A user might also need to understand what each interface element does, for that please visit Interface walkthrough page.
+A domain expert might also need to understand what each interface element does, for that they can visit [Interface walkthrough wiki page](https://github.com/IlyaTyagin/AgathaSemanticVisualizer/wiki/Interface-walkthrough).
 
 ## What exactly Semantic Visualizer shows
 
 Semantic Visualizer's input data is a set of sentences (corpus), which are within a "cloud" around a shortest path in a large AGATHA semantic graph. These sentences are a very small fraction of the entire database AGATHA is built on, but they are meant to be as close to both source and target concepts as possible.
 
-When we obtain the corpus for analysis, we apply a _topic modeling_ approach (LDA or Latent Dirichlet Allocation is used) to summarize the data we have and extract implicit _topics_, which cluster the sentences in a fuzzy manner based on frequently used terms. We usually have several thousand sentences in our corpus, and topic modeling approach helps to understand what these sentences are about, cluster them and provide an explanation of the obtained clustering.
+When we obtain the corpus for analysis, we apply a _topic modeling_ approach ([LDA or Latent Dirichlet Allocation is used](https://en.wikipedia.org/wiki/Latent_Dirichlet_allocation)) to summarize the data we have and extract implicit _topics_, which cluster the sentences in a fuzzy manner based on frequently used terms. We usually have several thousand sentences in the corpus, and topic modeling approach helps to understand what these sentences are about, group them and provide an explanation of the obtained clustering.
 
-All instances in AGATHA database live in a large semantic graph, so they are interconnected. For example, if we take a look at any term (say, `COVID-19`), it will have connections to all sentences which mention it. Additionally, thanks to deep learning technique called _Graph Embedding_ we also have a vectorized representation for all of these instances. It is built such that terms sharing more in common are located closer to each other in terms of their coordinate distance. We can illustrate that on the group of `COVID-19` and terms related to it:
+All instances in AGATHA database exist in a large semantic graph/network, so they are interconnected. For example, if we take a look at any term (say, `COVID-19`), it will have connections to all sentences which mention it. Additionally, thanks to deep learning technique called _graph embedding_ we also have a vectorized representation for all of these instances. It is built such that terms sharing more in common are located closer to each other in terms of their coordinate distance. We can illustrate that on the group of `COVID-19` and terms related to it:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/07_covid_cluster_embeddings.PNG" height="500">
@@ -102,12 +102,10 @@ If we zoom out, we can see that not only COVID-19-related terms are grouped toge
 
 This piece of information can be examined in the Embeddings pane.
 
-Based on term embeddings and latent topics uncovered by topic modeling, we then calculate the coordinates of topics in latent hypothesis space, and, using a technique called KNN (K Nearest Neighbors) we construct a topical graph, which takes the central Visualizer pane.
+Based on term embeddings and latent topics uncovered by topic modeling, we then calculate the coordinates of topics in latent hypothesis space, and, using a technique called KNN (K Nearest Neighbors) we construct a topical graph, which occupies the central Visualizer pane.
 
-To construct a _hypothesis_, we calculate a shortest path between source and target terms in our topical graph _through latent topics discovered in the previous steps_. This shortest path can be found on the left pane. Due to the fact that we use a combined approach (graph embeddings for coordinate extraction and topic modeling for clustering), the topics in each shortest path provide a smooth transition between source and target terms in latent space. Shortest path can be seen as a chain, where first node is a source term and the last node is a target term. Topics in this chain are ordered such that earlier topics have more in common with a source term and later topics have more in common with a target term. 
+To construct a _hypothesis_, we calculate a shortest path between source and target terms in our topical graph _through latent topics discovered in the previous steps_. This shortest path can be found on the left pane. Due to the fact that we use a combined approach (graph embeddings for coordinate extraction and topic modeling for clustering), the topics in each shortest path provide a smooth transition between source and target terms in latent space. Shortest path can be seen as a chain, where the first node is a source term and the last node is a target term. Topics in this chain are ordered such that earlier topics have more in common with a source term and later topics have more in common with a target term. 
 
 ## Main goal of the exploration process
 
-The main goal of the exploration process is to find a combination of parameters such that the visualizer generates good topics (which make sense) and find a shortest path in the topical graph, which would explain how source and target terms could be connected through intermediate components. This is a very creative process and it requires a lot of experimentation from a user. Topic Models are also quite hard to evaluate, and there is no general instruction of how to make them work better. LDA has some tunable parameters, which are explained in [interface walkthrough page](https://github.com/IlyaTyagin/AgathaSemanticVisualizer/wiki/Interface-walkthrough). Once the parameters are tuned, a user should click on "Reconstruct Hypothesis Space" button to apply the changes.
-
-
+The main goal of the exploration process is to find a combination of parameters such that the visualizer generates good topics (which make sense) and find a shortest path in the topical graph, which would explain how source and target terms could be connected through intermediate components. This is a very creative process and it requires a lot of experimentation from a domain expert. Topic Models are also quite hard to evaluate, and there is no general instruction of how to make them work better. LDA has some tunable parameters, which are explained in [interface walkthrough page](https://github.com/IlyaTyagin/AgathaSemanticVisualizer/wiki/Interface-walkthrough). Once the parameters are tuned, all is left to do to apply the changes is to click "Reconstruct Hypothesis Space" button and wait several seconds.
