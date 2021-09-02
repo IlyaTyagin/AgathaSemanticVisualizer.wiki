@@ -1,5 +1,7 @@
 We see the intended use case of the AGATHA system in general and especially its visualization part in a free and open-ended exploration because of the nature of literature-based discovery itself. We tried to provide a user as much freedom and customization as possible, but at the same time we made some steps to pre-compute what we can to cut down the time required for hypotheses exploration.
 
+If you want to learn more about the idea behind AGATHA project, please check our [Introduction to Concept wiki-page](https://github.com/IlyaTyagin/AgathaSemanticVisualizer/wiki/Introduction-to-Concept).
+
 The overall pipeline can be broken down into several steps, which we cover in this tutorial.
 
 # Examining the database
@@ -40,7 +42,7 @@ However, we would not compare pairs which target terms belong to different seman
 
 ## Optional: running a custom query
 
-If a user would like to run a custom query/group of queries, it is also possible to do so. For that we made the AGATHA Term Database, which contains all the terms available for querying. The database is searchable (it includes all synonyms per concept used in UMLS Metathesaurus) and provides a UMLS code per each concept:
+If a user would like to run a custom query/group of queries, it is also possible to do so. For that we made the [AGATHA Term Database](http://aacs.opalstacked.com/TermDB), which contains all the terms available for querying. The database is searchable (it includes all synonyms per concept used in UMLS Metathesaurus) and provides a UMLS code per each concept:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/03_termDB.PNG" height="200">
@@ -50,7 +52,7 @@ These UMLS codes are then used to be submitted to “Submit your AGATHA query”
 
 # Requesting the visualization 
 
-After the table with scores is investigated/a domain expert came up with their own pairs, it is time to pick one or several pairs for further visual analysis. For that we made a simple form where a domain expert can submit their queries: source term, target term and email for notification purposes (not required):
+After the table with scores is investigated/a domain expert came up with their own pairs, it is time to pick one or several pairs for further visual analysis. For that we made [a simple form](https://forms.gle/5rbEz4pLTfysfiFJ9) where a domain expert can submit their queries: source term, target term and email for notification purposes (not required):
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/IlyaTyagin/AgathaSemanticVisualizer/images/04_submit_agatha_query.PNG" height="500">
@@ -109,3 +111,17 @@ To construct a _hypothesis_, we calculate a shortest path between source and tar
 ## Main goal of the exploration process
 
 The main goal of the exploration process is to find a combination of parameters such that the visualizer generates good topics (which make sense) and find a shortest path in the topical graph, which would explain how source and target terms could be connected through intermediate components. This is a very creative process and it requires a lot of experimentation from a domain expert. Topic Models are also quite hard to evaluate, and there is no general instruction of how to make them work better. LDA has some tunable parameters, which are explained in [interface walkthrough page](https://github.com/IlyaTyagin/AgathaSemanticVisualizer/wiki/Interface-walkthrough). Once the parameters are tuned, all is left to do to apply the changes is to click "Reconstruct Hypothesis Space" button and wait several seconds.
+
+## Saving results
+
+When the exploration is done or/and some intermediate results are obtained, a domain expert can save results to refer to them later.
+
+We provide two different saving scenarios:
+
+* Save results on a server
+* Save results on a client PC
+
+They serve different purposes. As it was mentioned, Semantic Visualizer uses _sessions_, which contain all the information about the requested query (including intermediate variables, such as number of topics and preferred semantic types) in [pickle format](https://docs.python.org/3.8/library/pickle.html) and have '.vckpt' extension. Sessions are stored on a server and accessible through "Pick a checkpoint" menu. When button "Save (on server)" is clicked, the current state of Semantic Visualizer is written on a server, and a domain expert can return to the exploration from the point they saved their session on a server. The problem with this format is that it is intended to be used in programming environment and cannot be opened in text editor/Excel. When the session is saved on server, it should be visible in "Pick a checkpoint" menu next time Semantic Visualizer window is opened.
+
+To save results locally in human-readable format, we implemented another saving option, which is available by clicking "Save (locally)" button. 
+It saves the current state in '.txt' format and contains information about the source/target terms, currently selected shortest path, topics and so on. 
